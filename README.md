@@ -14,7 +14,7 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 - **Real encryption, optional** — with a passphrase, the letter is encrypted with AES-256-GCM (PBKDF2-SHA-256, 150,000 iterations) before it touches storage or a share link. Only the passphrase opens it; a wrong one fails loudly. Without a passphrase the capsule is sealed by the date only — and the app says so, honestly.
 - **Live countdown** — every sealed capsule shows days / hours / minutes / seconds ticking down, on the shelf and in the stats bar.
 - **3D envelope carousel** — the shelf is a draggable arc of envelopes, OpenX-showcase style: drag, swipe, arrow keys, dots or ‹ › buttons; the centre envelope faces you front-on while the others turn away, droop and fade. Tap a side envelope to bring it forward, tap again to open it.
-- **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through a public Google Form; submissions land in a linked Sheet, and only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
+- **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through the in-app form (Capsule Mo styled, no Google Form UI) — it posts straight to the linked Google Form's response endpoint, so submissions land in the Sheet. The Google Form link stays as a fallback in the wall settings. Only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
 - **The opening moment** — on the day, the envelope flap flips open, the letter slides out, and confetti bursts. Opening early is possible (it is a promise, not a vault) — the app tells you the moment is the point.
 - **Shareable capsules** — one link carries the whole sealed capsule (`#capsule=…`): the recipient sees the same countdown and the same passphrase gate. No account, no server.
 - **Letter PNG export** — the opened letter rendered as a shareable card (free 1024 px, Pro 2048 px).
@@ -40,15 +40,18 @@ One Pro key unlocks every OpenX tool. Monthly US$9.99 · Yearly US$88 · Lifetim
 2. In the Form's Responses tab, link responses to a Google Sheet.
 3. In the Sheet, add a column headed **Approved**. Mark `TRUE` on the rows you want to publish.
 4. Share the Sheet as **Anyone with the link can view** (the app reads it with no sign-in).
-5. In Capsule Mo, open the Public wall tab → ⚙️ → paste the **Sheet ID** (the long ID in the Sheet's URL) and the **form link** → Save.
+5. In Capsule Mo, open the Public wall tab → ⚙️ → paste the **Sheet ID** (the long ID in the Sheet's URL) and the **form link** → Save. The in-app submit form posts to that form (its question entry IDs are baked into the app for the default form).
 
 Until a Sheet is connected, the wall shows two clearly-labelled demo entries.
+
+**How the in-app submit works:** the form posts `application/x-www-form-urlencoded` to the Google Form's `/formResponse` endpoint (`entry.<id>` per question, date as `_year` / `_month` / `_day`). No sign-in, no key, no server. Verified end-to-end: a test post landed in the Form with all five answers mapped correctly.
 
 ## Honest limits
 
 - **The date lock is a ritual, not a vault.** The passphrase is real cryptography; the date is a promise you make to yourself. Anyone with the link (and the passphrase, if you set one) can open a capsule early. Capsule Mo never pretends otherwise.
 - **No server, no recovery.** Capsules live in your browser's localStorage (or inside a share link). Clear the browser data without a backup and they are gone. Forget a passphrase and the letter is unrecoverable — by design.
 - **Share links are long.** The sealed letter travels inside the URL hash, so very long letters make very long links. Keep letters short if you plan to share them.
+- **Wall submissions pass through Google Forms.** The in-app form posts to the Form's public response endpoint (no sign-in, no key). The Form stores every submission — only rows you approve appear on the wall, but do check the Form's Responses tab for spam.
 
 ## How it works
 
