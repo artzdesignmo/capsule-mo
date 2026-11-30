@@ -14,6 +14,7 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 - **Real encryption, optional** — with a passphrase, the letter is encrypted with AES-256-GCM (PBKDF2-SHA-256, 150,000 iterations) before it touches storage or a share link. Only the passphrase opens it; a wrong one fails loudly. Without a passphrase the capsule is sealed by the date only — and the app says so, honestly.
 - **Live countdown** — every sealed capsule shows days / hours / minutes / seconds ticking down, on the shelf and in the stats bar.
 - **3D envelope carousel** — the shelf is a draggable arc of envelopes, OpenX-showcase style: drag, swipe, arrow keys, dots or ‹ › buttons; the centre envelope faces you front-on while the others turn away, droop and fade. Tap a side envelope to bring it forward, tap again to open it.
+- **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through a public Google Form; submissions land in a linked Sheet, and only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
 - **The opening moment** — on the day, the envelope flap flips open, the letter slides out, and confetti bursts. Opening early is possible (it is a promise, not a vault) — the app tells you the moment is the point.
 - **Shareable capsules** — one link carries the whole sealed capsule (`#capsule=…`): the recipient sees the same countdown and the same passphrase gate. No account, no server.
 - **Letter PNG export** — the opened letter rendered as a shareable card (free 1024 px, Pro 2048 px).
@@ -32,6 +33,16 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 | JSON backup & restore | — | ✓ |
 
 One Pro key unlocks every OpenX tool. Monthly US$9.99 · Yearly US$88 · Lifetime US$166.
+
+## Public wall setup
+
+1. Create a Google Form with these questions: **Title** (short text), **To** (short text), **Message** (paragraph), **Open date** (date), **Theme** (multiple choice: Classic / Midnight / Sakura / Neon, optional).
+2. In the Form's Responses tab, link responses to a Google Sheet.
+3. In the Sheet, add a column headed **Approved**. Mark `TRUE` on the rows you want to publish.
+4. Share the Sheet as **Anyone with the link can view** (the app reads it with no sign-in).
+5. In Capsule Mo, open the Public wall tab → ⚙️ → paste the **Sheet ID** (the long ID in the Sheet's URL) and the **form link** → Save.
+
+Until a Sheet is connected, the wall shows two clearly-labelled demo entries.
 
 ## Honest limits
 
