@@ -40,7 +40,7 @@ One Pro key unlocks every OpenX tool. Monthly US$9.99 · Yearly US$88 · Lifetim
 2. In the Form's Responses tab, link responses to a Google Sheet.
 3. In the Sheet, add a column headed **Approved**. Mark `TRUE` on the rows you want to publish.
 4. Share the Sheet as **Anyone with the link can view** (the app reads it with no sign-in).
-5. In Capsule Mo, open the Public wall tab → ⚙️ → paste the **Sheet ID** (the long ID in the Sheet's URL) and the **form link** → Save. The in-app submit form posts to that form (its question entry IDs are baked into the app for the default form).
+5. The wall ships already connected — the owner's Sheet ID and form link are baked in as defaults, so the Public wall tab reads the Sheet live with no setup. In ⚙️ you can point it at a different Sheet/Form, or clear the Sheet ID to go back to the demo entries. The in-app submit form posts to the configured form (its question entry IDs are baked into the app for the default form).
 
 Until a Sheet is connected, the wall shows two clearly-labelled demo entries.
 
