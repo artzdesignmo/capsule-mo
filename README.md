@@ -13,17 +13,17 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 - **Seal a capsule** — title, recipient, letter (up to 4,000 characters), and an opening date: 1 month / 6 months / 1 / 3 / 5 years, or any custom date. Four wax-sealed envelope themes: Classic, Midnight, Sakura, Neon.
 - **Real encryption, optional** — with a passphrase, the letter is encrypted with AES-256-GCM (PBKDF2-SHA-256, 150,000 iterations) before it touches storage or a share link. Only the passphrase opens it; a wrong one fails loudly. Without a passphrase the capsule is sealed by the date only — and the app says so, honestly.
 - **Live countdown** — every sealed capsule shows days / hours / minutes / seconds ticking down, on the shelf and in the stats bar.
-- **3D envelope carousel** — the shelf is a draggable arc of envelopes, OpenX-showcase style: drag, swipe, arrow keys, dots or ‹ › buttons; the centre envelope faces you front-on while the others turn away, droop and fade. Tap a side envelope to bring it forward, tap again to open it.
+- **3D envelope carousel** — the shelf is a draggable arc of envelopes, Mountain Grey Lab-showcase style: drag, swipe, arrow keys, dots or ‹ › buttons; the centre envelope faces you front-on while the others turn away, droop and fade. Tap a side envelope to bring it forward, tap again to open it.
 - **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through the in-app form (Capsule Mo styled, no Google Form UI) — it posts straight to the linked Google Form's response endpoint, so submissions land in the Sheet. The Google Form link stays as a fallback in the wall settings. Only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
 - **The opening moment** — on the day, the envelope flap flips open, the letter slides out, and confetti bursts. Opening early is possible (it is a promise, not a vault) — the app tells you the moment is the point.
 - **Shareable capsules** — one link carries the whole sealed capsule (`#capsule=…`): the recipient sees the same countdown and the same passphrase gate. No account, no server.
 - **Letter PNG export** — the opened letter rendered as a shareable card (free 1024 px, Pro 2048 px).
 - **Backup & restore** — export all capsules as JSON, restore them later (Pro).
-- **OpenX design system** — Dela Gothic One titles, English default with EN / 繁中 toggle, white / light-silver / black themes saved in localStorage, monochrome silver-grey icons, and a Buy Me a Coffee link.
+- **Mountain Grey Lab design system** — Dela Gothic One titles, English default with EN / 繁中 toggle, white / light-silver / black themes saved in localStorage, monochrome silver-grey icons, and a Buy Me a Coffee link.
 
 ## Free vs Pro
 
-| | Free | OpenX Pro |
+| | Free | MGL Pro |
 |---|---|---|
 | Capsules | 3 | Unlimited |
 | Envelope themes | Classic | + Midnight, Sakura, Neon |
@@ -32,7 +32,7 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 | Letter PNG export | 1024 px | 2048 px |
 | JSON backup & restore | — | ✓ |
 
-One Pro key unlocks every OpenX tool. Monthly US$9.99 · Yearly US$88 · Lifetime US$166.
+One Pro key unlocks every Mountain Grey Lab tool. Monthly US$9.99 · Yearly US$88 · Lifetime US$166.
 
 ## Public wall setup
 
