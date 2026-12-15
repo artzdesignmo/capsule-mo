@@ -1,4 +1,4 @@
-# Capsule Mo — Pocket Time Capsule Studio
+# Capsule — Pocket Time Capsule Studio
 
 **Seal a letter to the future. Open it on the day you choose.**
 
