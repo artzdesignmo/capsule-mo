@@ -2,11 +2,11 @@
 
 **Seal a letter to the future. Open it on the day you choose.**
 
-Capsule Mo is a pocket time capsule studio: write a letter to your future self (or someone else), pick an opening date, and seal it behind a wax stamp. A live countdown ticks down to the day it opens. Add a passphrase and the letter is really encrypted — AES-256-GCM, derived with PBKDF2 — before it is stored or shared. Everything runs in your browser; nothing is uploaded anywhere.
+Capsule is a pocket time capsule studio: write a letter to your future self (or someone else), pick an opening date, and seal it behind a wax stamp. A live countdown ticks down to the day it opens. Add a passphrase and the letter is really encrypted — AES-256-GCM, derived with PBKDF2 — before it is stored or shared. Everything runs in your browser; nothing is uploaded anywhere.
 
 **Live demo:** https://openx-mo.vercel.app/capsule-mo/
 
-![Capsule Mo](screenshot.png)
+![Capsule](screenshot.png)
 
 ## What it does
 
@@ -14,7 +14,7 @@ Capsule Mo is a pocket time capsule studio: write a letter to your future self (
 - **Real encryption, optional** — with a passphrase, the letter is encrypted with AES-256-GCM (PBKDF2-SHA-256, 150,000 iterations) before it touches storage or a share link. Only the passphrase opens it; a wrong one fails loudly. Without a passphrase the capsule is sealed by the date only — and the app says so, honestly.
 - **Live countdown** — every sealed capsule shows days / hours / minutes / seconds ticking down, on the shelf and in the stats bar.
 - **3D envelope carousel** — the shelf is a draggable arc of envelopes, Mountain Grey Lab-showcase style: drag, swipe, arrow keys, dots or ‹ › buttons; the centre envelope faces you front-on while the others turn away, droop and fade. Tap a side envelope to bring it forward, tap again to open it.
-- **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through the in-app form (Capsule Mo styled, no Google Form UI) — it posts straight to the linked Google Form's response endpoint, so submissions land in the Sheet. The Google Form link stays as a fallback in the wall settings. Only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
+- **Public wall (Google Form + Sheet)** — a second tab beside your shelf. Anyone can submit a capsule through the in-app form (Capsule styled, no Google Form UI) — it posts straight to the linked Google Form's response endpoint, so submissions land in the Sheet. The Google Form link stays as a fallback in the wall settings. Only rows you mark `Approved = TRUE` appear on the wall. The wall reads the public Sheet directly (no server, no key). Wall letters are public by design and never encrypted — keep private words on your own shelf.
 - **The opening moment** — on the day, the envelope flap flips open, the letter slides out, and confetti bursts. Opening early is possible (it is a promise, not a vault) — the app tells you the moment is the point.
 - **Shareable capsules** — one link carries the whole sealed capsule (`#capsule=…`): the recipient sees the same countdown and the same passphrase gate. No account, no server.
 - **Letter PNG export** — the opened letter rendered as a shareable card (free 1024 px, Pro 2048 px).
@@ -48,7 +48,7 @@ Until a Sheet is connected, the wall shows two clearly-labelled demo entries.
 
 ## Honest limits
 
-- **The date lock is a ritual, not a vault.** The passphrase is real cryptography; the date is a promise you make to yourself. Anyone with the link (and the passphrase, if you set one) can open a capsule early. Capsule Mo never pretends otherwise.
+- **The date lock is a ritual, not a vault.** The passphrase is real cryptography; the date is a promise you make to yourself. Anyone with the link (and the passphrase, if you set one) can open a capsule early. Capsule never pretends otherwise.
 - **No server, no recovery.** Capsules live in your browser's localStorage (or inside a share link). Clear the browser data without a backup and they are gone. Forget a passphrase and the letter is unrecoverable — by design.
 - **Share links are long.** The sealed letter travels inside the URL hash, so very long letters make very long links. Keep letters short if you plan to share them.
 - **Wall submissions pass through Google Forms.** The in-app form posts to the Form's public response endpoint (no sign-in, no key). The Form stores every submission — only rows you approve appear on the wall, but do check the Form's Responses tab for spam.
